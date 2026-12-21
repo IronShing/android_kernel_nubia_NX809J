@@ -1,0 +1,23 @@
+// NX809J: display kernel-UAPI headers for the source-built QTI display HAL.
+//
+// The SM8850 (canoe) source display HAL (hardware/qcom-caf/sm8750/display,
+// OnePlus-SM8850 composer3-V4) includes the QTI display DRM UAPI:
+//   <display/drm/msm_drm_aiqe.h>  <display/drm/msm_drm_pp.h>
+//   <display/drm/sde_drm.h>       <drm/msm_drm.h>
+// These are not in the AOSP generated kernel headers, so they are vendored here
+// (copied from the NX809J 6.12.23 kernel: vendor/qcom/opensource/display-drivers
+// and kernel_platform/common). Global namespace so the sm8750 display namespace
+// can reference it unqualified as "nx809j_qti_display_uapi".
+//
+// Referenced by: hardware/qcom-caf/sm8750/display/hal/Android.bp (display_headers),
+//                hardware/qcom-caf/sm8750/display/core/sdm/libs/dal/Android.bp.
+// See device/nubia/NX809J/patches/display_sm8850/README.md.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_library_headers {
+    name: "nx809j_qti_display_uapi",
+    vendor: true,
+    export_include_dirs: ["display-uapi"],
+}
